@@ -195,7 +195,7 @@
 
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
-import { Redirect, router } from "expo-router";
+import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Dimensions,
@@ -389,7 +389,7 @@ const Login = () => {
                         // Use router.push for navigation in event handlers
                         // Import router from 'expo-router' at the top if not already
                         // import { router } from "expo-router";
-                        router.push('/(screen)/CredencialForm');
+                        router.push("/(screen)/CredencialForm");
                       }}
                     >
                       <View
