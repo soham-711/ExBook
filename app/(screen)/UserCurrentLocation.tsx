@@ -2580,7 +2580,9 @@ export default function UserCurrentLocation() {
     console.log("✅ Saved Address:", addressData);
     console.log("📍 Coordinates:", selectedLocation);
     console.log("🏷️ Address Type:", addressType);
-  };
+    router.push('/(screen)/Dashboard')
+    alert(`Your address is saved ${addressData} and ${addressType}`)
+  }
 
   const searchPlaces = async (query: string) => {
     if (query.length < 3) {

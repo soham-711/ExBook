@@ -490,6 +490,10 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Location from "expo-location";
 import React, { useEffect, useState } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+
+
 import {
   ScrollView,
   StyleSheet,
@@ -539,6 +543,8 @@ const moderateScale = (size: number, factor: number = 0.5, width: number) =>
 const Dashboard = () => {
   const { width, height } = useWindowDimensions();
   const [liveAddress, setLiveAddress] = useState("Fetching location...");
+  const insets = useSafeAreaInsets();
+
 
   useEffect(() => {
     (async () => {
@@ -590,7 +596,8 @@ const Dashboard = () => {
   const styles = createStyles(width, height);
 
   return (
-    <LinearGradient colors={["#6FE9F0", "#CFF7FA"]} style={styles.container}>
+<View style={{flex:1}}>
+      <LinearGradient colors={["#6FE9F0", "#CFF7FA"]} style={styles.container}>
       {/* ===== HEADER ===== */}
       <View style={styles.header}>
         {/* Location + Profile */}
@@ -672,7 +679,7 @@ const Dashboard = () => {
       {/* Coursel Section */}
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent]}
         style={styles.mainContent}
       >
         <BannerCarousel />
@@ -685,6 +692,7 @@ const Dashboard = () => {
               name="arrow-forward"
               size={scale(18, width)}
               color="#000"
+              onPress={()=>router.push('/(screen)/BookNearMeScreen')}
             />
           </View>
 
@@ -733,6 +741,14 @@ const Dashboard = () => {
         <SuggestedBooksCart />
       </ScrollView>
     </LinearGradient>
+      {/* 👇 Fake dark navbar */}
+  <View
+    style={{
+      height: insets.bottom,
+      backgroundColor: "#111111", // dark navbar
+    }}
+  />
+</View>
   );
 };
 
@@ -852,7 +868,7 @@ const createStyles = (width: number, height: number) => {
     },
 
     scrollContent: {
-      paddingBottom: vs(20),
+  
     },
 
     section: {
@@ -1053,8 +1069,8 @@ const createStyles = (width: number, height: number) => {
     // ==================== FLOATING UPLOAD BUTTON ====================
     floatingUploadButton: {
       position: "absolute",
-      bottom: vs(80), // Position above navigation buttons (adjust as needed)
-      right: s(20),
+      bottom: vs(40), // Position above navigation buttons (adjust as needed)
+      right: s(10),
       zIndex: 1000, // Ensure it's above other content
       shadowColor: "#000",
       shadowOffset: {

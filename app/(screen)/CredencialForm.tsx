@@ -1,5 +1,7 @@
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   Dimensions,
@@ -15,14 +17,26 @@ import {
   TouchableWithoutFeedback,
   View,
 } from "react-native";
-import { Ionicons, MaterialIcons } from "@expo/vector-icons";
-import { router } from "expo-router";
 
 const { width, height } = Dimensions.get("window");
 
 const CredencialForm = () => {
   const [name, setName] = useState("");
   const registeredMobileNo = "9733019100";
+  const [nameError, setNameError] = useState(false);
+
+  const isNameValid = () => {
+    return name.trim().length > 0;
+  };
+
+  const handleLocationPress = (route: string) => {
+    if (!isNameValid()) {
+      setNameError(true);
+      alert("Please enter your name before continuing");
+      return;
+    }
+    router.push("/(screen)/UserCurrentLocation");
+  };
 
   return (
     <LinearGradient colors={["#70F3FA", "#FFFFFF"]} style={{ flex: 1 }}>
@@ -66,8 +80,14 @@ const CredencialForm = () => {
                   placeholder="May I know your Name"
                   placeholderTextColor="#FFFFFFE0"
                   value={name}
-                  onChangeText={setName}
-                  style={styles.input}
+                  onChangeText={(text) => {
+                    setName(text);
+                    if (text.trim()) setNameError(false);
+                  }}
+                  style={[
+                    styles.input,
+                    nameError && { borderWidth: 1, borderColor: "red" },
+                  ]}
                 />
 
                 {/* MOBILE */}
@@ -82,26 +102,48 @@ const CredencialForm = () => {
                 <Text style={styles.label}>Address</Text>
 
                 {/* USE LOCATION */}
-                <TouchableOpacity activeOpacity={0.85} onPress={()=>{router.push('/(screen)/UserCurrentLocation')}}>
+                <TouchableOpacity
+                  activeOpacity={0.85}
+                  onPress={() =>
+                    handleLocationPress("/(screen)/UserCurrentLocation")
+                  }
+                >
                   <View style={[styles.actionRow, styles.locationRow]}>
                     <View style={styles.rowLeft}>
-                      <Ionicons name="locate-outline" size={18} color="#1E6BFF" />
+                      <Ionicons
+                        name="locate-outline"
+                        size={18}
+                        color="#1E6BFF"
+                      />
                       <Text style={styles.locationText}>
                         Use current Location
                       </Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color="#1E6BFF" />
+                    <Ionicons
+                      name="chevron-forward"
+                      size={18}
+                      color="#1E6BFF"
+                    />
                   </View>
                 </TouchableOpacity>
 
                 {/* ADD ADDRESS */}
-                <TouchableOpacity activeOpacity={0.85} onPress={()=>{router.push('/(screen)/UserManualLocation')}}>
+                <TouchableOpacity
+                  activeOpacity={0.85}
+                  onPress={() =>
+                    handleLocationPress("/(screen)/UserManualLocation")
+                  }
+                >
                   <View style={[styles.actionRow, styles.addRow]}>
                     <View style={styles.rowLeft}>
                       <MaterialIcons name="add" size={18} color="#FF6A00" />
                       <Text style={styles.addText}>Add Address</Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color="#FF6A00" />
+                    <Ionicons
+                      name="chevron-forward"
+                      size={18}
+                      color="#FF6A00"
+                    />
                   </View>
                 </TouchableOpacity>
               </BlurView>
@@ -201,8 +243,8 @@ const styles = StyleSheet.create({
 
   disabledInput: {
     backgroundColor: "#8FD7DB",
-    borderWidth:1,
-    borderColor:'#44D6FF'
+    borderWidth: 1,
+    borderColor: "#44D6FF",
   },
 
   actionRow: {

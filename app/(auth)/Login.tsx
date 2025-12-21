@@ -215,6 +215,7 @@ import {
 const { width, height } = Dimensions.get("window");
 const OTP_LENGTH = 6;
 
+
 const Login = () => {
   const [mobile, setMobile] = useState("");
   const [showOtp, setShowOtp] = useState(false);
@@ -222,6 +223,7 @@ const Login = () => {
   const [timer, setTimer] = useState(30);
   const [canResend, setCanResend] = useState(false);
 
+  const [number,setNumber] = useState("");
   const otpRefs = useRef<Array<React.RefObject<TextInput | null>>>(
     Array.from({ length: OTP_LENGTH }, () => React.createRef<TextInput>())
   );
@@ -280,6 +282,7 @@ const Login = () => {
       }
     }
   };
+  
 
   return (
     <LinearGradient colors={["#70F3FA", "#FFFFFF"]} style={{ flex: 1 }}>
@@ -338,6 +341,8 @@ const Login = () => {
                     Keyboard.dismiss();
                     setShowOtp(true);
                     setTimeout(() => otpRefs.current[0].current?.focus(), 300);
+                    console.log(mobile);
+                    
                   }}
                 >
                   <View
