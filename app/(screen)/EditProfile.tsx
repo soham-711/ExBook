@@ -15,6 +15,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import * as ImagePicker from "expo-image-picker";
+import { router } from "expo-router";
 
 interface ProfileData {
   name: string;
@@ -128,7 +129,7 @@ const ProfileScreen: React.FC = () => {
       <ScrollView contentContainerStyle={styles.scrollContent}>
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity style={styles.backButton}>
+          <TouchableOpacity style={styles.backButton}onPress={()=>router.back()}>
             <Ionicons name="arrow-back" size={22} color="black" />
             <Text style={styles.headerText}>Your profile</Text>
           </TouchableOpacity>

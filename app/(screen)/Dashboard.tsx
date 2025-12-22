@@ -632,9 +632,9 @@ const Dashboard = () => {
             </View>
 
             {/* Avatar */}
-            <View style={styles.avatar}>
+            <TouchableOpacity style={styles.avatar} onPress={()=>router.push('/(screen)/Profile')}>
               <Ionicons name="person" size={scale(24, width)} color="#555" />
-            </View>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -664,6 +664,7 @@ const Dashboard = () => {
       <TouchableOpacity
         activeOpacity={0.8}
         style={styles.floatingUploadButton}
+        onPress={()=>router.push('/(screen)/UploadScreen1')}
       >
         <LinearGradient
           colors={["#44D6FF", "#002593"]}

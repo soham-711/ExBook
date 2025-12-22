@@ -10,5 +10,6 @@ export default function index() {
    //  <Redirect href="/(screen)/EditProfile" />
   // <Redirect href="/(screen)/BookNearMeScreen" />
  // <Redirect href="/Components/VerifiedPopUp" />
+// <Redirect href="/(screen)/UploadScreen1" />
   );
 }

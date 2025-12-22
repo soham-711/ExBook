@@ -97,10 +97,13 @@ const BookNearMeScreen = () => {
             />
           </View>
 
-          <Image
+          <TouchableOpacity onPress={()=>router.push('/(screen)/UploadScreen1')}>
+            <Image
             source={require("../../assets/images/Sellbook.png")}
             style={styles.rightImage}
+            
           />
+          </TouchableOpacity>
         </View>
       </LinearGradient>
 
@@ -118,7 +121,7 @@ const BookNearMeScreen = () => {
       <View style={styles.bottomBar}>
         <Pressable
           style={[styles.bottomBtn, styles.bottomBtnLeft]}
-          onPress={() => router.push("../(screen)/Sort")}
+          onPress={() => router.push("/Components/SortList")}
         >
           <Ionicons name="swap-vertical" size={18} color="#0B1220" />
           <Text style={styles.bottomText}>Sort</Text>
@@ -128,7 +131,7 @@ const BookNearMeScreen = () => {
 
         <Pressable
           style={[styles.bottomBtn, styles.bottomBtnRight]}
-          onPress={() => router.push("../(screen)/Filter")}
+          onPress={() => router.push("/Components/Filter")}
         >
           <Ionicons name="options-outline" size={18} color="#0B1220" />
           <Text style={styles.bottomText}>Filter</Text>

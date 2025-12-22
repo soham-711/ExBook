@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Image, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ChevronRight, ShoppingCart, Truck, Star, ThumbsUp, Info, Edit, AlertCircle, Settings, LogOut, ArrowLeft } from 'lucide-react-native';
+import { router } from 'expo-router';
 
 const { width } = Dimensions.get('window');
 const CARD_PADDING = 16;
@@ -15,7 +16,7 @@ const ProfileScreen = () => {
     >
       <ScrollView contentContainerStyle={styles.contentContainer}>
         {/* Back Button */}
-        <TouchableOpacity style={styles.backButton} activeOpacity={1}>
+        <TouchableOpacity style={styles.backButton} activeOpacity={1} onPress={()=>router.back()}>
           <ArrowLeft color="#000" size={24} />
         </TouchableOpacity>
 
@@ -58,7 +59,7 @@ const ProfileScreen = () => {
                   <Text style={styles.userAddress}>
                     Action Area I, I/2, Newtown, New Town, Cha...
                   </Text>
-                  <TouchableOpacity activeOpacity={0.7}>
+                  <TouchableOpacity activeOpacity={0.7} onPress={()=>router.push('/(screen)/EditProfile')}>
                     <Text style={styles.editProfile}>Edit profile</Text>
                   </TouchableOpacity>
                 </View>
